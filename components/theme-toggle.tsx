@@ -20,13 +20,14 @@ export function ThemeToggle() {
   const isDark = theme === "dark";
 
   return (
-    <div className="flex items-center space-x-2">
-      <Sun className="h-4 w-4" />
+    <div className="flex items-center space-x-2 glass-panel px-3 py-1.5 rounded-full">
+      <Sun className="h-4 w-4 text-muted-foreground" />
       <Switch
         checked={isDark}
         onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+        className="data-[state=checked]:bg-primary"
       />
-      <Moon className="h-4 w-4" />
+      <Moon className="h-4 w-4 text-muted-foreground" />
     </div>
   );
 }
