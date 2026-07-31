@@ -1,21 +1,14 @@
 import { NextResponse } from "next/server";
-
-const BACKEND_URL = "http://localhost:5001/api";
+import { mockPlayerStats, mockTeamStats } from "@/app/context/types";
 
 export async function GET() {
     try {
-        const response = await fetch(`${BACKEND_URL}/stats`, {
-            cache: "no-store",
+        return NextResponse.json({
+            players: mockPlayerStats,
+            teams: mockTeamStats
         });
-
-        if (!response.ok) {
-            return NextResponse.json({ players: [], teams: [] });
-        }
-
-        const data = await response.json();
-        return NextResponse.json(data);
     } catch (error) {
-        console.error("Stats Proxy Error:", error);
-        return NextResponse.json({ players: [], teams: [] });
+        console.error("Stats API Error:", error);
+        return NextResponse.json({ players: mockPlayerStats, teams: mockTeamStats });
     }
 }
