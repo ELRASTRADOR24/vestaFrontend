@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const BACKEND_URL = "http://localhost:5001/api";
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || "https://vestabackend.onrender.com/api";
 
 export async function GET(
     request: Request,
@@ -15,7 +15,7 @@ export async function GET(
         });
 
         if (!response.ok) {
-            const errorData = await response.json();
+            const errorData = await response.json().catch(() => ({}));
             return NextResponse.json(
                 { error: errorData.message || "Failed to fetch scorers" },
                 { status: response.status }
